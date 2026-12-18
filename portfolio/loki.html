@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LOKI — AI-Augmented Social-Engineering Research | George Abou Assaleh</title>
+
+<link rel="stylesheet" href="../Editorial/assets/css/main.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #222;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 0.5rem 0 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #0078d7;
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+nav a:hover {
+    color: #005fa3;
+}
+
+main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 1.75rem;
+    line-height: 1.65;
+}
+
+section {
+    background: #fbfbfb;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section h2,
+section h3 {
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+}
+
+.highlights li {
+    background: #eef6ff;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.highlights li i {
+    color: #0078d7;
+    font-size: 1rem;
+}
+
+.scenario { background: #fff6f0; }
+.skills { background: #eef6ff; }
+
+.architecture {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.architecture div {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.architecture strong {
+    display: block;
+    color: #0078d7;
+    margin-bottom: 0.35rem;
+}
+
+iframe.report {
+    width: 100%;
+    height: 820px;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+.download {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.download .button {
+    background: transparent;
+    color: #f56a6a;
+    box-shadow: inset 0 0 0 2px #f56a6a;
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.download .button:hover {
+    background-color: rgba(245, 106, 106, 0.08);
+    transform: translateY(-2px);
+}
+
+footer {
+    text-align: center;
+    padding: 1.25rem;
+    margin-top: 2rem;
+    background: #fafafa;
+}
+
+@media (min-width: 900px) {
+    .highlights { gap: 1.25rem; }
+}
+</style>
+<link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+
+<header>
+    <h1>LOKI — AI-Augmented Social-Engineering Research</h1>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="dfir.html">DFIR</a></li>
+            <li><a href="ethical1.html">Ethical 1</a></li>
+            <li><a href="ethical2.html">Ethical 2</a></li>
+            <li><a href="fyp.html">FYP</a></li>
+            <li><a href="loki.html">LOKI</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Project Overview</h2>
+        <p>
+            LOKI is an authorized research framework for studying adaptive social-engineering behavior. It connects
+            reconnaissance, identity review, relationship profiling, campaign planning, controlled delivery, and
+            interaction telemetry in one Python orchestration system. The project was designed to make research
+            workflows reproducible while retaining source provenance, uncertainty, and human review.
+        </p>
+
+        <ul class="highlights">
+            <li><i class="fas fa-code"></i> Python orchestration framework</li>
+            <li><i class="fas fa-magnifying-glass"></i> 20 reconnaissance adapters</li>
+            <li><i class="fas fa-user-check"></i> Human identity review and verification</li>
+            <li><i class="fas fa-project-diagram"></i> Relationship graph and lexical profiling</li>
+            <li><i class="fas fa-route"></i> Adaptive campaign planning</li>
+            <li><i class="fas fa-chart-line"></i> Telemetry, capture, and feedback</li>
+        </ul>
+    </section>
+
+    <section class="scenario">
+        <h3>Research Goal and Ethical Scope</h3>
+        <p>
+            The framework investigates how automation, graph-based relationship analysis, and LLM-assisted planning
+            can support controlled social-engineering research. It is intended for authorized lab use and
+            emphasizes scope checks, explicit consent controls, identity attribution risks, and separation between
+            synthetic events and real participant behavior.
+        </p>
+        <p>
+            The report distinguishes what was implemented, what was recorded during execution, what was
+            project-reported, and what remained proposed. This evidence discipline makes the project more credible
+            by avoiding unsupported claims about real-world susceptibility.
+        </p>
+    </section>
+
+    <section>
+        <h3>Architecture at a Glance</h3>
+        <div class="architecture">
+            <div><strong>1. Scope and Recon</strong>Target seeds are checked against scope before reconnaissance adapters collect evidence.</div>
+            <div><strong>2. Normalize and Review</strong>Adapter results become a unified target schema, with human review resolving candidate identities.</div>
+            <div><strong>3. Profile and Plan</strong>Relationship graphs and lexical cues inform deterministic and optional LLM-assisted planning.</div>
+            <div><strong>4. Execute and Observe</strong>Controlled delivery, telemetry, capture, and feedback persist evidence for analysis.</div>
+        </div>
+    </section>
+
+    <section class="skills">
+        <h3>Skills and Technologies Demonstrated</h3>
+        <ul>
+            <li><i class="fas fa-python"></i> Python system design, adapters, plugins, and orchestration</li>
+            <li><i class="fas fa-sitemap"></i> Directed attributed graph modeling and relationship analysis</li>
+            <li><i class="fas fa-brain"></i> Deterministic profiling with optional LLM refinement and fallback</li>
+            <li><i class="fas fa-shield-halved"></i> Scope enforcement, consent checks, provenance, and uncertainty handling</li>
+            <li><i class="fas fa-envelope"></i> SMTP routing, controlled delivery, and interaction telemetry</li>
+            <li><i class="fas fa-vial"></i> Test-driven validation, self-tests, and evidence classification</li>
+            <li><i class="fas fa-file-lines"></i> Technical reporting, limitations, and reproducibility analysis</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Validation and Limitations</h3>
+        <p>
+            Recorded self-tests demonstrated profiling, planning, SMTP routing, dispatch, capture startup, and
+            interaction monitoring in a controlled environment. A seeded offline MFA model also recorded
+            PUSH_SENT/PUSH_DECLINED pairs without contacting a real identity provider.
+        </p>
+        <p>
+            The report also documents known limitations: LinkedIn integration defects, a channel-schema mismatch,
+            potential synthetic-event confusion, dashboard aggregation issues, and the need for complete
+            single-session exports. These limitations are treated as engineering findings rather than hidden.
+        </p>
+    </section>
+
+    <section class="report-section">
+        <h3>Full Technical Report</h3>
+        <p>
+            The embedded report contains the methodology, architecture, implementation evidence, validation,
+            limitations, and future work.
+        </p>
+        <iframe class="report" src="Loki.pdf" title="LOKI — full technical report (PDF)"></iframe>
+
+        <div class="download">
+            <a class="button" href="Loki.pdf" download>Download LOKI Report (PDF)</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 George Abou Assaleh</p>
+</footer>
+
+<script src="portfolio.js"></script>
+</body>
+</html>

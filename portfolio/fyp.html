@@ -3,15 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>FYP — AI-enhanced ELK Threat Detection | George Abou Assaleh</title>
+<title>FYP — AI-Enhanced ELK Security Monitoring | George Abou Assaleh</title>
 
-<!-- Editorial Theme -->
 <link rel="stylesheet" href="../Editorial/assets/css/main.css" />
-
-<!-- Font + Animations + Icons (match Ethical Hacking 2) -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<script src="https://unpkg.com/scrollreveal"></script>
 
 <style>
 body {
@@ -29,13 +25,14 @@ header h1 {
     font-size: 1.8rem;
     font-weight: 600;
     margin-bottom: 0.25rem;
-    color: #222; /* Neutral title to match Ethical Hacking 2 */
+    color: #222;
 }
 
 nav ul {
     list-style: none;
     padding: 0;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 1.25rem;
     margin: 0.5rem 0 0;
@@ -56,7 +53,7 @@ main {
     max-width: 980px;
     margin: 0 auto;
     padding: 1.75rem;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 section {
@@ -75,13 +72,13 @@ section.show {
     transform: translateY(0);
 }
 
-section h2, section h3 {
+section h2,
+section h3 {
     margin-top: 0;
     margin-bottom: 0.6rem;
     font-weight: 600;
 }
 
-/* Highlights styled exactly like Ethical Hacking 2 */
 .highlights {
     display: flex;
     flex-wrap: wrap;
@@ -106,21 +103,83 @@ section h2, section h3 {
     font-size: 1rem;
 }
 
-/* Scenario and Skills blocks */
 .scenario { background: #fff6f0; }
 .skills { background: #eef6ff; }
 
-iframe.report {
-    width: 100%;
-    height: 820px;
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.metric {
+    background: #fff;
     border: 1px solid #e6e6e6;
-    border-radius: 8px;
-    margin-top: 0.5rem;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.metric strong {
+    display: block;
+    color: #0078d7;
+    font-size: 1.45rem;
 }
 
 .download {
     text-align: center;
     margin-top: 1rem;
+}
+
+.deliverable-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0;
+}
+
+.deliverable-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem;
+    border: 1px solid #dce6ed;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.deliverable-card h4 {
+    margin-top: 0;
+    margin-bottom: .45rem;
+}
+
+.deliverable-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-top: .65rem;
+    border: 1px solid #dce6ed;
+    border-radius: 8px;
+}
+
+.deliverable-card .download {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.poster-card .deliverable-preview {
+    max-height: 540px;
+    object-fit: contain;
+    background: #fff;
+}
+
+iframe.report {
+    width: 100%;
+    height: 860px;
+    margin-top: 1rem;
+    border: 1px solid #dce6ed;
+    border-radius: 10px;
 }
 
 .download .button {
@@ -151,97 +210,137 @@ footer {
     .highlights { gap: 1.25rem; }
 }
 </style>
+<link rel="stylesheet" href="portfolio.css" />
 </head>
 <body>
 
-<!-- Header -->
 <header>
-    <h1>FYP — AI-enhanced ELK Threat Detection (Ongoing)</h1>
+    <h1>AI-Enhanced Security Monitoring Platform with ELK</h1>
     <nav>
         <ul>
             <li><a href="../index.html">Home</a></li>
             <li><a href="dfir.html">DFIR</a></li>
             <li><a href="ethical1.html">Ethical 1</a></li>
             <li><a href="ethical2.html">Ethical 2</a></li>
+            <li><a href="fyp.html">FYP</a></li>
+            <li><a href="loki.html">LOKI</a></li>
         </ul>
     </nav>
 </header>
 
-<!-- Main -->
 <main>
-    <!-- Overview -->
     <section class="intro">
         <h2>Project Overview</h2>
         <p>
-            This Final Year Project proposes an <strong>AI-enhanced ELK architecture</strong> integrating real-time threat detection, adaptive learning, and automated incident response in a scalable and transparent framework.
-            Logs from Windows systems (<em>Sysmon, Winlogbeat</em>), network captures (<em>Packetbeat, Arkime</em>), and honeypots (<em>T-Pot</em>) are collected and enriched via <em>Logstash</em>, then indexed in <em>Elasticsearch</em>.
-            Unsupervised ML algorithms (Isolation Forest, K-Means) detect anomalies, while supervised models (Random Forest, CNNs) classify security events. 
-            Adaptive learning retrains models using analyst feedback to adapt to emerging threats. 
-            <em>Kibana</em> dashboards visualize alerts and trends in real time, and the system can automatically trigger responses such as alerts, IP blocking, or MISP incident reporting.
-            This hybrid approach enhances <strong>visibility</strong> via ELK dashboards and <strong>intelligence</strong> via AI-driven analysis.
+            A Final Year Project that builds a reproducible, low-cost security monitoring pipeline by combining
+            the ELK Stack, Suricata network detection, automated blocking, AI-assisted alert triage, and endpoint
+            machine learning. The platform turns host and network telemetry into searchable evidence, prioritized
+            alerts, and analyst-ready investigation summaries.
         </p>
 
         <ul class="highlights">
-            <li><i class="fas fa-database"></i> ELK Stack (Elasticsearch, Logstash, Kibana)</li>
-            <li><i class="fas fa-laptop-code"></i> Windows Log Collection (Sysmon + Winlogbeat)</li>
-            <li><i class="fas fa-brain"></i> AI/ML Threat Detection</li>
-            <li><i class="fas fa-network-wired"></i> Network Capture & Analysis (Arkime, Packetbeat)</li>
-            <li><i class="fas fa-shield-alt"></i> Threat Intelligence (VirusTotal API)</li>
-            <li><i class="fas fa-bug"></i> Honeypot Telemetry (T-Pot)</li>
-            <li><i class="fas fa-chart-line"></i> Real-Time Dashboards (Kibana)</li>
+            <li><i class="fas fa-network-wired"></i> Suricata IDS/IPS and EVE JSON telemetry</li>
+            <li><i class="fas fa-database"></i> Elasticsearch, Logstash, and Kibana dashboards</li>
+            <li><i class="fas fa-brain"></i> Groq-hosted LLM alert triage</li>
+            <li><i class="fas fa-ban"></i> Fail2Ban automated IP blocking</li>
+            <li><i class="fas fa-laptop-code"></i> Two-layer endpoint ML pipeline</li>
+            <li><i class="fas fa-shield-alt"></i> Sigma-to-EQL detection engineering</li>
         </ul>
     </section>
 
-    <!-- Scenario -->
     <section class="scenario">
-        <h3>Realistic Enterprise Scenario</h3>
+        <h3>What the Platform Does</h3>
         <p>
-            The project simulates a real-world <strong>Security Operations Center (SOC)</strong> environment,
-            aggregating host and network logs, honeypot data, and threat intelligence into a centralized SIEM.
-            Integration of <em>Arkime</em> and <em>VirusTotal</em> supports deep network analysis and automated enrichment.
-            Machine learning models such as <strong>Isolation Forest</strong> and <strong>Autoencoders</strong>
-            detect suspicious behavior that traditional detection mechanisms might miss.
+            Windows event logs are collected through Sysmon and Winlogbeat, while Packetbeat and Suricata provide
+            network visibility. Logstash enriches events with GeoIP, VirusTotal, and ClamAV context before
+            Elasticsearch indexes them for investigation in Kibana. Suricata alerts are also processed by a
+            Groq-hosted Llama model that produces structured summaries, attack assessments, investigation steps,
+            mitigations, and MITRE ATT&amp;CK mappings.
+        </p>
+        <p>
+            The project also evaluates endpoint machine learning: a first model separates normal from abnormal
+            behavior, and a second model classifies attack activity using candidate Decision Tree, Random Forest,
+            Naive Bayes, and SVM approaches.
         </p>
     </section>
 
-    <!-- Skills -->
+    <section>
+        <h3>Measured Results from the Lab</h3>
+        <div class="metric-grid">
+            <div class="metric"><strong>1,106</strong>Suricata alert documents indexed</div>
+            <div class="metric"><strong>94.75%</strong>of alerts at severity 3</div>
+            <div class="metric"><strong>5</strong>attack simulations performed</div>
+            <div class="metric"><strong>30</strong>selected endpoint ML features</div>
+        </div>
+        <p>
+            Attack simulations covered Nmap reconnaissance, hping3 DDoS traffic, SSH brute force, SQLmap SQL
+            injection, and netcat reverse-shell activity. Dashboard analysis highlighted invalid ACK traffic,
+            shutdown RST events, GNU/Linux APT user-agent activity, and VNC/MSSQL/Oracle scan signatures.
+        </p>
+    </section>
+
     <section class="skills">
-        <h3>Techniques and Skills to be Demonstrated</h3>
+        <h3>Skills and Technologies Demonstrated</h3>
         <ul>
-            <li><i class="fas fa-database"></i> Centralized log collection (Sysmon, Winlogbeat)</li>
-            <li><i class="fas fa-file-code"></i> Log parsing and enrichment (Logstash)</li>
-            <li><i class="fas fa-search"></i> Data indexing and querying (Elasticsearch)</li>
-            <li><i class="fas fa-network-wired"></i> Network capture and analysis (Arkime, Packetbeat)</li>
-            <li><i class="fas fa-shield-alt"></i> Threat intelligence lookups (VirusTotal API)</li>
-            <li><i class="fas fa-bug"></i> Honeypot telemetry and attack profiling (T-Pot)</li>
-            <li><i class="fas fa-brain"></i> Machine learning for anomaly scoring (Isolation Forest / Autoencoder)</li>
-            <li><i class="fas fa-chart-line"></i> Dashboard creation and visualization (Kibana)</li>
-            <li><i class="fas fa-file-lines"></i> Clear documentation with remediation recommendations</li>
+            <li><i class="fas fa-server"></i> ELK deployment, log ingestion, enrichment, indexing, and visualization</li>
+            <li><i class="fas fa-shield-halved"></i> Suricata rules, IDS/IPS configuration, and EVE JSON analysis</li>
+            <li><i class="fas fa-code"></i> Sigma rule translation to EQL and detection engineering</li>
+            <li><i class="fas fa-wand-magic-sparkles"></i> Prompt engineering for structured cybersecurity triage</li>
+            <li><i class="fas fa-lock"></i> Automated response with Fail2Ban and network blocking</li>
+            <li><i class="fas fa-chart-line"></i> Endpoint anomaly detection and attack classification</li>
+            <li><i class="fas fa-file-lines"></i> Reproducible documentation and evidence-based findings</li>
         </ul>
     </section>
 
-  
+    <section class="report-section">
+        <h3>FYP Poster</h3>
+        <p>
+            A concise, recruiter-friendly overview of the platform, its pipeline, and its measured outcomes.
+        </p>
+        <div class="deliverable-grid">
+            <article class="deliverable-card poster-card">
+                <h4>Project poster</h4>
+                <p>A visual summary of the platform, pipeline, results, and conclusions.</p>
+                <img class="deliverable-preview" src="FYP_Poster_Group21A.png"
+                    alt="AI-Enhanced Security Monitoring Platform with ELK project poster">
+                <div class="download">
+                    <a class="button" href="FYP_Poster_Group21A.pdf" target="_blank" rel="noopener">
+                        <i class="fas fa-up-right-from-square"></i> View Poster (PDF)
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="report-section project-preview">
+        <h3>Project preview</h3>
+        <p>
+            Preview the complete 64-page report below, or download the PDF for a full-screen reading experience.
+        </p>
+        <div class="download">
+            <a class="button" href="FYP_Report_FinalGroup21A.pdf" download>
+                <i class="fas fa-file-arrow-down"></i> Download Full Report (PDF)
+            </a>
+        </div>
+        <iframe class="report" src="FYP_Report_FinalGroup21A.pdf"
+            title="AI-Enhanced Security Monitoring Platform with ELK — full report (PDF)"></iframe>
+    </section>
+
+    <section>
+        <h3>Current Status and Future Direction</h3>
+        <p>
+            The endpoint ML pipeline was developed, but validation and Kibana integration remained pending at the
+            time of the presentation. Future work includes fine-tuned cybersecurity LLMs, zero-day anomaly detection,
+            online endpoint learning, additional Suricata rules, SOAR integration, and sequence models such as LSTM
+            or Transformers.
+        </p>
+    </section>
 </main>
 
-<!-- Footer -->
 <footer>
-    <p>&copy; 2025 George Abou Assaleh</p>
+    <p>&copy; 2026 George Abou Assaleh</p>
 </footer>
 
-<script src="../Editorial/assets/js/main.js"></script>
-<script>
-    // Scroll reveal animations — Fix 1: never remove 'show'
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-            }
-        });
-    }, { threshold: 0.15 });
-    sections.forEach(section => observer.observe(section));
-</script>
-
-
+<script src="portfolio.js"></script>
 </body>
 </html>

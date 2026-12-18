@@ -3,155 +3,1116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cybersecurity portfolio of George Abou Assaleh — ethical hacking, DFIR, ELK security monitoring, and AI-assisted security research.">
     <title>George Abou Assaleh | Cybersecurity Portfolio</title>
 
-    <!-- Editorial Theme -->
     <link rel="stylesheet" href="Editorial/assets/css/main.css">
-
-    <!-- Optional: Add a clean font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <style>
-        body { font-family: 'Poppins', sans-serif; }
-        .intro {
-            text-align: center;
-            padding: 4em 2em;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s ease;
+        :root {
+            --navy: #071521;
+            --navy-soft: #10293d;
+            --cyan: #39c5ef;
+            --cyan-bright: #83ddf7;
+            --text: #172331;
+            --muted: #64758a;
+            --surface: #f4f7fa;
+            --border: #dce6ed;
+            --green: #46d39a;
+            --amber: #ffb45c;
         }
-        .intro.show {
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 1.5em;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: #fff;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 720px;
+            padding: 1.4em 2em 5.5em;
+            color: #fff;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(57, 197, 239, .18), transparent 28%),
+                radial-gradient(circle at 18% 90%, rgba(70, 211, 154, .08), transparent 25%),
+                linear-gradient(135deg, #05111d 0%, #0b2032 58%, #10293d 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(131, 221, 247, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(131, 221, 247, .035) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+        }
+
+        .hero-nav,
+        .hero-content,
+        .hero-dashboard {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-nav {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5em;
+        }
+
+        .hero-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: .35em;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .hero-nav a {
+            display: inline-block;
+            padding: .55em .75em;
+            border-radius: 999px;
+            color: #bed0dd;
+            font-size: .85em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s ease, background .2s ease;
+        }
+
+        .hero-nav a:hover,
+        .hero-nav a:focus-visible {
+            color: #fff;
+            background: rgba(57, 197, 239, .14);
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 1.25em;
+            bottom: 1.25em;
+            z-index: 999;
+            display: inline-flex;
+            align-items: center;
+            gap: .55em;
+            padding: .72em 1em;
+            border: 1px solid rgba(131, 221, 247, .45);
+            border-radius: 999px;
+            color: #fff;
+            background: rgba(7, 21, 33, .94);
+            box-shadow: 0 10px 30px rgba(7, 21, 33, .32);
+            font-size: .82em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+
+        .back-to-top:hover,
+        .back-to-top:focus-visible {
+            border-color: var(--cyan-bright);
+            background: #10293d;
+            transform: translateY(-2px);
+        }
+
+        .hero-content {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding-top: 5.5em;
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            align-items: center;
+            gap: 4.5em;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: .55em;
+            margin-bottom: 1.15em;
+            padding: .48em .85em;
+            border: 1px solid rgba(57, 197, 239, .34);
+            border-radius: 999px;
+            color: var(--cyan-bright);
+            background: rgba(57, 197, 239, .07);
+            font-size: .78em;
+            font-weight: 600;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 14px rgba(70, 211, 154, .75);
+        }
+
+        .hero h1 {
+            max-width: 780px;
+            margin: 0 0 .25em;
+            color: #fff;
+            font-size: clamp(2.65rem, 6vw, 4.8rem);
+            line-height: 1.03;
+            letter-spacing: -.045em;
+        }
+
+        .hero h1 span {
+            color: var(--cyan-bright);
+        }
+
+        .hero-subtitle {
+            max-width: 720px;
+            margin: 1.15em 0 1.75em;
+            color: #bed0dd;
+            font-size: clamp(1rem, 2vw, 1.16rem);
+            line-height: 1.75;
+        }
+
+        .hero-actions,
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .85em;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: .6em;
+            padding: .78em 1.15em;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            color: #06131e !important;
+            background: var(--cyan-bright);
+            box-shadow: 0 10px 30px rgba(57, 197, 239, .18);
+        }
+
+        .button-secondary {
+            color: #fff !important;
+            border-color: rgba(255,255,255,.28);
+            background: rgba(255,255,255,.035);
+        }
+
+        .hero-dashboard {
+            padding: 1em;
+            border: 1px solid rgba(131, 221, 247, .22);
+            border-radius: 18px;
+            background: rgba(5, 18, 29, .72);
+            box-shadow: 0 30px 70px rgba(0,0,0,.28);
+            backdrop-filter: blur(14px);
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1em;
+            padding: .25em .35em 1em;
+            color: #96aec0;
+            font-size: .78em;
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: .75em;
+        }
+
+        .profile-identity img {
+            width: 128px;
+            height: 128px;
+            object-fit: cover;
+            border: 2px solid rgba(131, 221, 247, .55);
+            border-radius: 50%;
+            box-shadow: 0 0 18px rgba(57, 197, 239, .16);
+        }
+
+        .profile-identity strong,
+        .profile-identity span {
+            display: block;
+        }
+
+        .profile-identity strong {
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .profile-identity span {
+            margin-top: .12em;
+            color: #87a1b5;
+            font-size: .78em;
+        }
+
+        .window-dots {
+            display: flex;
+            gap: .35em;
+        }
+
+        .window-dots i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #496174;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75em;
+        }
+
+        .dashboard-card {
+            padding: 1.05em;
+            border: 1px solid rgba(131, 221, 247, .12);
+            border-radius: 12px;
+            background: rgba(16, 41, 61, .72);
+        }
+
+        .dashboard-card.full {
+            grid-column: 1 / -1;
+        }
+
+        .dashboard-label {
+            color: #87a1b5;
+            font-size: .72em;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+        }
+
+        .dashboard-value {
+            display: block;
+            margin-top: .3em;
+            color: #fff;
+            font-size: 1.65em;
+            font-weight: 700;
+        }
+
+        .dashboard-value.green {
+            color: var(--green);
+        }
+
+        .signal {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 58px;
+            margin-top: .75em;
+        }
+
+        .signal i {
+            flex: 1;
+            min-width: 5px;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(to top, rgba(57, 197, 239, .22), var(--cyan));
+            animation: signal-pulse 2.8s ease-in-out infinite alternate;
+        }
+
+        .signal i:nth-child(2n) { animation-delay: -.7s; }
+        .signal i:nth-child(3n) { animation-delay: -1.4s; }
+
+        @keyframes signal-pulse {
+            from { opacity: .55; }
+            to { opacity: 1; }
+        }
+
+        .event-list {
+            display: grid;
+            gap: .55em;
+            margin-top: .8em;
+        }
+
+        .event {
+            display: flex;
+            justify-content: space-between;
+            gap: 1em;
+            padding: .55em .65em;
+            border-radius: 7px;
+            color: #bfd1dd;
+            background: rgba(255,255,255,.035);
+            font-size: .76em;
+        }
+
+        .event strong {
+            color: var(--green);
+            font-size: .88em;
+        }
+
+        .section-wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 5.5em 2em;
+        }
+
+        .section-heading {
+            max-width: 760px;
+            margin-bottom: 2.2em;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 .35em;
+            color: var(--navy);
+            font-size: clamp(1.9rem, 4vw, 2.75rem);
+            letter-spacing: -.035em;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.15em;
+        }
+
+        .capability,
+        .project-card,
+        .timeline-item,
+        .metric,
+        .resume-section {
+            opacity: 0;
+            transform: translateY(34px);
+            transition:
+                opacity .65s ease var(--reveal-delay, 0s),
+                transform .65s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s);
+        }
+
+        .capability.show,
+        .project-card.show,
+        .timeline-item.show,
+        .metric.show,
+        .resume-section.show {
             opacity: 1;
             transform: translateY(0);
         }
-        .intro img {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            margin-bottom: 1em;
+
+        .capability {
+            padding: 1.35em;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
         }
-        .intro h1 { margin-bottom: 0.3em; font-size: 2em; }
-        .intro p { color: #777; margin-bottom: 1.5em; }
-        .social-links a {
-            margin: 0 10px;
-            text-decoration: none;
-            color: #0078d7;
+
+        .capability i {
+            margin-bottom: .65em;
+            color: #087cad;
+            font-size: 1.45em;
+        }
+
+        .capability h3 {
+            margin: 0 0 .45em;
+            color: var(--navy);
+            font-size: 1.05em;
+        }
+
+        .capability p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .91em;
+            line-height: 1.65;
+        }
+
+        .metrics-section {
+            color: #fff;
+            background: var(--navy);
+        }
+
+        .metrics-section .section-heading h2 {
+            color: #fff;
+        }
+
+        .metrics-section .section-heading p {
+            color: #9fb4c4;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1em;
+        }
+
+        .metric {
+            padding: 1.35em;
+            border: 1px solid rgba(131, 221, 247, .14);
+            border-radius: 12px;
+            background: rgba(255,255,255,.035);
+        }
+
+        .metric strong {
+            display: block;
+            color: var(--cyan-bright);
+            font-size: clamp(1.75rem, 4vw, 2.45rem);
+            line-height: 1;
+        }
+
+        .metric span {
+            display: block;
+            margin-top: .55em;
+            color: #a8bccb;
+            font-size: .86em;
+            line-height: 1.55;
+        }
+
+        .projects-section {
+            background: var(--surface);
+        }
+
+        .featured-project {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 2.5em;
+            margin-bottom: 1.35em;
+            padding: 2.2em;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 18px 50px rgba(7, 21, 33, .07);
+        }
+
+        .featured-project h3 {
+            margin: .25em 0 .55em;
+            color: var(--navy);
+            font-size: clamp(1.55rem, 3vw, 2.2rem);
+        }
+
+        .featured-project p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .project-kicker {
+            color: #087cad;
+            font-size: .78em;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .project-flow {
+            display: grid;
+            gap: .7em;
+            align-content: center;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: .8em;
+            padding: .75em;
+            border-radius: 9px;
+            background: #f1f7fa;
+            color: #40556a;
+            font-size: .88em;
+        }
+
+        .flow-step i {
+            color: #087cad;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .45em;
+            margin: 1.15em 0;
+        }
+
+        .tags span {
+            padding: .32em .65em;
+            border-radius: 999px;
+            color: #315268;
+            background: #e9f4f8;
+            font-size: .72em;
             font-weight: 600;
         }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .45em;
+            color: #087cad;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
         .projects {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2em;
-            padding: 3em;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.35em;
         }
+
         .project-card {
-            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            padding: 1.65em;
+            border: 1px solid var(--border);
+            border-top: 4px solid #087cad;
             border-radius: 12px;
-            padding: 1.5em;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(7, 21, 33, .05);
+        }
+
+        .project-card i {
+            color: #087cad;
+            font-size: 1.45em;
+        }
+
+        .project-card h3 {
+            margin: .75em 0 .45em;
+            color: var(--navy);
+        }
+
+        .project-card p {
+            margin: 0 0 1em;
+            color: var(--muted);
+            font-size: .93em;
+            line-height: 1.65;
+        }
+
+        .project-card .tags {
+            margin-top: auto;
+        }
+
+        .timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1em;
+            padding-top: 1.5em;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 2.1em;
+            left: 6%;
+            right: 6%;
+            height: 2px;
+            background: linear-gradient(90deg, #087cad, var(--cyan), #087cad);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-top: 2.6em;
             text-align: center;
-            transition: 0.3s;
-            opacity: 0;
-            transform: translateY(30px);
         }
-        .project-card.show {
-            opacity: 1;
-            transform: translateY(0);
+
+        .timeline-dot {
+            position: absolute;
+            top: 1.15em;
+            left: 50%;
+            width: 16px;
+            height: 16px;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            background: #087cad;
+            box-shadow: 0 0 0 2px #087cad;
+            transform: translateX(-50%);
         }
-        .project-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        .timeline-item h3 {
+            margin: 0 0 .35em;
+            color: var(--navy);
+            font-size: .98em;
         }
-        .project-card h3 { margin-bottom: 0.5em; }
-        .cv-section {
-            text-align: center;
-            padding: 3em 1em;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s ease;
+
+        .timeline-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .83em;
+            line-height: 1.55;
         }
-        .cv-section.show {
-            opacity: 1;
-            transform: translateY(0);
+
+        .resume-section {
+            display: grid;
+            grid-template-columns: .72fr 1.28fr;
+            gap: 2.5em;
+            align-items: start;
         }
-        iframe {
-            border: none;
+
+        .resume-copy h2 {
+            margin-top: 0;
+            color: var(--navy);
+            font-size: clamp(1.9rem, 4vw, 2.65rem);
+        }
+
+        .resume-copy p {
+            color: var(--muted);
+            line-height: 1.75;
+        }
+
+        .contact-actions {
+            margin-top: 1.25em;
+        }
+
+        .contact-actions .button {
+            color: #fff !important;
+            background: var(--navy);
+        }
+
+        .resume-preview {
             width: 100%;
-            height: 900px;
+            height: 720px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 16px 40px rgba(7,21,33,.09);
         }
+
         footer {
+            padding: 2.2em 2em;
+            color: #9fb4c4;
+            background: var(--navy);
             text-align: center;
-            padding: 1.5em;
-            background: #f4f4f4;
-            margin-top: 3em;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--cyan);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3em;
+            }
+
+            .hero-dashboard {
+                max-width: 620px;
+            }
+
+            .capabilities,
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-project,
+            .resume-section {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+                gap: 0;
+                padding-top: 0;
+            }
+
+            .timeline::before {
+                top: 1.1em;
+                bottom: 1.1em;
+                left: 8px;
+                right: auto;
+                width: 2px;
+                height: auto;
+            }
+
+            .timeline-item {
+                padding: .25em 0 1.5em 2.5em;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                top: .35em;
+                left: 0;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .hero {
+                min-height: auto;
+                padding: 1.1em 1.15em 4em;
+            }
+
+            .hero-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero-nav ul {
+                justify-content: flex-start;
+            }
+
+            .hero-content {
+                padding-top: 3.8em;
+            }
+
+            .hero h1 {
+                font-size: 2.55rem;
+            }
+
+            .section-wrap {
+                padding: 4em 1.15em;
+            }
+
+            .capabilities,
+            .metrics,
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-project {
+                padding: 1.35em;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-card.full {
+                grid-column: auto;
+            }
+
+            .resume-preview {
+                height: 560px;
+            }
+
+            .back-to-top {
+                right: .85em;
+                bottom: .85em;
+                padding: .68em .85em;
+            }
+
+            .back-to-top span {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .signal i {
+                animation: none;
+            }
         }
     </style>
 </head>
 <body>
+    <header class="hero">
+        <nav class="hero-nav" aria-label="Main navigation">
+            <ul>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
 
-    <!-- Intro Section -->
-    <section class="intro">
-        <img src="Editorial/images/profile.jpeg" alt="George Abou Assaleh">
-        <h1>George Abou Assaleh</h1>
-        <p>Cybersecurity Student | Ethical Hacking (Windows & Linux) | DFIR </p>
+        <div class="hero-content" id="top">
+            <div>
+                <span class="eyebrow"><i class="status-dot"></i> Cybersecurity Portfolio</span>
+                <h1>Security engineer focused on <span>real-world defense.</span></h1>
+                <p class="hero-subtitle">
+                    Cybersecurity student with hands-on experience in offensive security, digital forensics,
+                    SIEM engineering, and AI-assisted security automation. My portfolio showcases practical
+                    investigations, reproducible evidence, and clear technical reporting.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects"><i class="fas fa-folder-open"></i> Explore Projects</a>
+                    <a class="button button-secondary" href="#resume"><i class="fas fa-file-lines"></i> View Resume</a>
+                </div>
+            </div>
 
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/george-abou-assaleh-2087a4261/" target="_blank">LinkedIn</a> |
-            <a href="https://github.com/georgeAA03" target="_blank">GitHub</a> |
-            <a href="mailto:gja07@mail.aub.edu">Email</a>
+            <div class="hero-dashboard" aria-label="Cybersecurity dashboard preview">
+                <div class="dashboard-top">
+                    <div class="profile-identity">
+                        <img src="Editorial/images/profile.jpeg" alt="George Abou Assaleh">
+                        <div>
+                            <strong>George Abou Assaleh</strong>
+                            <span>LIVE SECURITY OVERVIEW</span>
+                        </div>
+                    </div>
+                    <span class="window-dots"><i></i><i></i><i></i></span>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <span class="dashboard-label">Detection pipeline</span>
+                        <strong class="dashboard-value green">OPERATIONAL</strong>
+                    </div>
+                    <div class="dashboard-card">
+                        <span class="dashboard-label">Security projects</span>
+                        <strong class="dashboard-value">05</strong>
+                    </div>
+                    <div class="dashboard-card full">
+                        <span class="dashboard-label">Telemetry activity</span>
+                        <div class="signal" aria-hidden="true">
+                            <i style="height:35%"></i><i style="height:55%"></i><i style="height:42%"></i>
+                            <i style="height:72%"></i><i style="height:48%"></i><i style="height:88%"></i>
+                            <i style="height:62%"></i><i style="height:96%"></i><i style="height:70%"></i>
+                            <i style="height:82%"></i><i style="height:54%"></i><i style="height:74%"></i>
+                        </div>
+                    </div>
+                    <div class="dashboard-card full">
+                        <span class="dashboard-label">Recent security activity</span>
+                        <div class="event-list">
+                            <div class="event"><span>Suricata alert enrichment</span><strong>INDEXED</strong></div>
+                            <div class="event"><span>DFIR evidence timeline</span><strong>RECONSTRUCTED</strong></div>
+                            <div class="event"><span>LOKI orchestration</span><strong>VALIDATED</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Projects Section -->
-    <section class="projects">
-        <div class="project-card">
-            <h3>Ethical Hacking I</h3>
-            <p>Network scanning, enumeration, and penetration testing methodologies.</p>
-            <a href="./portfolio/ethical1.html">View Project →</a>
-        </div>
-        <div class="project-card">
-            <h3>Ethical Hacking II</h3>
-            <p>Advanced exploitation, post-exploitation, and privilege escalation labs.</p>
-            <a href="./portfolio/ethical2.html">View Project →</a>
-        </div>
-        <div class="project-card">
-            <h3>DFIR</h3>
-            <p>Digital Forensics and Incident Response investigations and analysis.</p>
-            <a href="./portfolio/dfir.html">View Project →</a>
-        </div>
-        <div class="project-card">
-            <h3>FYP (Improving Threat Detection with Elastic SIEM + ML)</h3>
-            <p>Capstone project showcasing security automation and investigation tools.</p>
-            <a href="./portfolio/fyp.html">View Project →</a>
-        </div>
-    </section>
+    <main>
+        <section class="section-wrap" id="capabilities" aria-labelledby="capabilities-heading">
+            <div class="section-heading">
+                <h2 id="capabilities-heading">What I bring to a security team</h2>
+                <p>Practical experience across client security assessments, SOC operations, cloud security, and secure development leadership.</p>
+            </div>
+            <div class="capabilities">
+                <article class="capability">
+                    <i class="fas fa-mobile-screen-button"></i>
+                    <h3>Application & Mobile Security</h3>
+                    <p>Conducted web and Android penetration testing aligned to OWASP Top 10/MASVS, using Burp Suite, MobSF, JADX, ADB, and Drozer to deliver impact-focused remediation reports.</p>
+                </article>
+                <article class="capability">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Cloud & Kubernetes Security</h3>
+                    <p>Performed Azure AKS client assessments and AWS/Kubernetes testing with Steampipe, Trivy, Checkov, and Kubescape, tracing a GitOps CI/CD attack path to cluster-admin control.</p>
+                </article>
+                <article class="capability">
+                    <i class="fas fa-display"></i>
+                    <h3>SOC & Security Architecture</h3>
+                    <p>Configured AD, pfSense/OpenVPN, and Wazuh for SOC rotations, researched CSPM/CNAPP tooling, and produced enterprise security architecture diagrams.</p>
+                </article>
+                <article class="capability">
+                    <i class="fas fa-users-gear"></i>
+                    <h3>Secure Development Leadership</h3>
+                    <p>At GDG AUB, led secure coding reviews, threat modeling, technical workshops, and cybersecurity guidance for student projects and hackathons.</p>
+                </article>
+            </div>
+        </section>
 
-    <!-- CV Section -->
-    <section class="cv-section">
-        <h2>My Resume</h2>
-        <p>View or download my latest CV below.</p>
-        <iframe src="portfolio/George_AbouAssaleh.pdf"></iframe>
-        <p style="margin-top: 1em;">
-            <a href="portfolio/George_AbouAssaleh.pdf" download class="button">Download PDF</a>
-        </p>
-    </section>
+        <section class="metrics-section" aria-labelledby="metrics-heading">
+            <div class="section-wrap">
+                <div class="section-heading">
+                    <h2 id="metrics-heading">Evidence behind the work</h2>
+                    <p>Selected measurable outcomes from the projects presented in this portfolio.</p>
+                </div>
+                <div class="metrics">
+                    <article class="metric"><strong data-count="1106">1,106</strong><span>Suricata alert documents indexed in the FYP lab</span></article>
+                    <article class="metric"><strong data-count="20">20</strong><span>Reconnaissance adapters implemented in LOKI</span></article>
+                    <article class="metric"><strong data-count="5">5</strong><span>Attack simulations performed in the ELK monitoring project</span></article>
+                    <article class="metric"><strong data-count="136">136</strong><span>First-party Python files syntax-validated in the LOKI report</span></article>
+                </div>
+            </div>
+        </section>
 
-    <!-- Footer -->
+        <section class="projects-section" id="projects" aria-labelledby="projects-heading">
+            <div class="section-wrap">
+                <div class="section-heading">
+                    <h2 id="projects-heading">Featured security work</h2>
+                    <p>Selected projects structured around the problem, technical approach, and evidence-backed outcome.</p>
+                </div>
+
+                <article class="featured-project project-card">
+                    <div>
+                        <span class="project-kicker">Featured Final Year Project</span>
+                        <h3>AI-Enhanced ELK Security Monitoring</h3>
+                        <p>
+                            Built a reproducible security monitoring pipeline that combines ELK, Suricata, automated blocking,
+                            AI-assisted alert triage, and endpoint machine learning to turn host and network telemetry into
+                            searchable evidence and analyst-ready summaries.
+                        </p>
+                        <div class="tags"><span>ELK</span><span>Suricata</span><span>LLM Triage</span><span>Machine Learning</span></div>
+                        <a class="project-link" href="./portfolio/fyp.html">Explore the case study <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="project-flow" aria-label="Project workflow">
+                        <div class="flow-step"><i class="fas fa-wave-square"></i> Collect host and network telemetry</div>
+                        <div class="flow-step"><i class="fas fa-filter"></i> Enrich, parse, and index events</div>
+                        <div class="flow-step"><i class="fas fa-brain"></i> Triage alerts with AI assistance</div>
+                        <div class="flow-step"><i class="fas fa-chart-line"></i> Investigate through Kibana dashboards</div>
+                    </div>
+                </article>
+
+                <div class="projects">
+                    <article class="project-card">
+                        <i class="fas fa-diagram-project"></i>
+                        <h3>LOKI — AI-Augmented Research</h3>
+                        <p>Authorized Python orchestration for reconnaissance, identity review, profiling, planning, and telemetry.</p>
+                        <div class="tags"><span>Python</span><span>AI Research</span><span>Automation</span></div>
+                        <a class="project-link" href="./portfolio/loki.html">View case study <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="project-card">
+                        <i class="fas fa-magnifying-glass-chart"></i>
+                        <h3>Multi-Host DFIR Investigation</h3>
+                        <p>Cross-system incident investigation using Windows artefacts, timelines, IOCs, and attack reconstruction.</p>
+                        <div class="tags"><span>DFIR</span><span>Windows Artefacts</span><span>Threat Hunting</span></div>
+                        <a class="project-link" href="./portfolio/dfir.html">View case study <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="project-card">
+                        <i class="fas fa-terminal"></i>
+                        <h3>Ethical Hacking I</h3>
+                        <p>Linux penetration test covering reconnaissance, web enumeration, exploitation, and privilege escalation.</p>
+                        <div class="tags"><span>Linux</span><span>Penetration Testing</span><span>Reporting</span></div>
+                        <a class="project-link" href="./portfolio/ethical1.html">View case study <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                    <article class="project-card">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>Ethical Hacking II</h3>
+                        <p>Advanced Linux and Active Directory assessment with exploitation, credential recovery, and escalation paths.</p>
+                        <div class="tags"><span>Active Directory</span><span>Exploitation</span><span>Post-Exploitation</span></div>
+                        <a class="project-link" href="./portfolio/ethical2.html">View case study <i class="fas fa-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrap" id="journey" aria-labelledby="journey-heading">
+            <div class="section-heading">
+                <h2 id="journey-heading">Security journey</h2>
+                <p>A progression from offensive security fundamentals to incident response, detection engineering, and AI-assisted research.</p>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item"><i class="timeline-dot"></i><h3>Ethical Hacking I</h3><p>Linux enumeration, exploitation, and privilege escalation.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><h3>Ethical Hacking II</h3><p>Advanced Linux and Active Directory attack paths.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><h3>DFIR Investigation</h3><p>Multi-host evidence reconstruction and incident reporting.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><h3>Final Year Project</h3><p>ELK, Suricata, AI triage, and endpoint machine learning.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><h3>LOKI Research</h3><p>Python orchestration for authorized social-engineering research.</p></article>
+            </div>
+        </section>
+
+        <section class="section-wrap resume-section" id="resume" aria-labelledby="resume-heading">
+            <div class="resume-copy">
+                <h2 id="resume-heading">Resume & contact</h2>
+                <p>
+                    View the latest resume directly on this page or download a copy. I am open to cybersecurity
+                    internships, graduate opportunities, and security engineering roles.
+                </p>
+                <div class="contact-actions" id="contact">
+                    <a class="button" href="portfolio/George_AbouAssaleh.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+                    <a class="button" href="mailto:gja07@mail.aub.edu"><i class="fas fa-envelope"></i> Email</a>
+                    <a class="button" href="https://www.linkedin.com/in/george-abou-assaleh-2087a4261/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a class="button" href="https://github.com/georgeAA03" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <iframe class="resume-preview" src="portfolio/George_AbouAssaleh.pdf" title="George Abou Assaleh resume PDF"></iframe>
+        </section>
+    </main>
+
     <footer>
-        <p>&copy; 2025 George Abou Assaleh — Built with the Editorial Theme</p>
+        <p>&copy; 2026 George Abou Assaleh — Cybersecurity Portfolio</p>
     </footer>
 
+    <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+        <span>Back to top</span>
+    </a>
+
 <script>
-    // Scroll reveal animations — Fix 1: never remove 'show'
-    const sections = document.querySelectorAll("section, .project-card");
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
+    document.documentElement.classList.add("js");
+
+    let scrollAnimationId = 0;
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", event => {
+            const hash = link.getAttribute("href");
+            const target = document.querySelector(hash);
+            if (!target) return;
+
+            event.preventDefault();
+            cancelAnimationFrame(scrollAnimationId);
+            const start = window.pageYOffset;
+            const targetTop = hash === "#top"
+                ? 0
+                : target.getBoundingClientRect().top + start - 24;
+            const distance = targetTop - start;
+
+            if (Math.abs(distance) < 2) {
+                window.scrollTo(0, targetTop);
+            } else {
+                document.documentElement.style.scrollBehavior = "auto";
+                const startTime = performance.now();
+                const duration = Math.min(1800, Math.max(900, Math.abs(distance) * .5));
+                const easeInOutCubic = value => value < .5
+                    ? 4 * value * value * value
+                    : 1 - Math.pow(-2 * value + 2, 3) / 2;
+
+                const animateScroll = now => {
+                    const elapsed = Math.min((now - startTime) / duration, 1);
+                    window.scrollTo(0, start + distance * easeInOutCubic(elapsed));
+                    if (elapsed < 1) {
+                        scrollAnimationId = requestAnimationFrame(animateScroll);
+                    }
+                };
+
+                scrollAnimationId = requestAnimationFrame(animateScroll);
             }
+
+            if (window.location.hash !== hash) {
+                history.pushState(null, "", hash);
+            }
+            window.setTimeout(() => {
+                if (!target.hasAttribute("tabindex")) {
+                    target.setAttribute("tabindex", "-1");
+                }
+                target.focus({ preventScroll: true });
+            }, Math.min(1800, Math.max(900, Math.abs(distance) * .5)));
         });
-    }, { threshold: 0.15 });
-    sections.forEach(section => observer.observe(section));
+    });
+
+    const revealTargets = document.querySelectorAll(
+        ".capability, .metric, .project-card, .timeline-item, .resume-section"
+    );
+
+    revealTargets.forEach((target, index) => {
+        target.style.setProperty("--reveal-delay", `${(index % 5) * 80}ms`);
+    });
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -8% 0px"
+        });
+
+        revealTargets.forEach(target => observer.observe(target));
+    } else {
+        revealTargets.forEach(target => target.classList.add("show"));
+    }
 </script>
-
-
 </body>
 </html>

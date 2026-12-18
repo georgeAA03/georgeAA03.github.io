@@ -11,7 +11,6 @@
 <!-- Font, Icons, and Animations -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<script src="https://unpkg.com/scrollreveal"></script>
 
 <style>
 body {
@@ -131,6 +130,7 @@ footer {
     .highlights { gap: 1.25rem; }
 }
 </style>
+<link rel="stylesheet" href="portfolio.css" />
 </head>
 <body>
 
@@ -140,9 +140,11 @@ footer {
     <nav>
         <ul>
             <li><a href="../index.html">Home</a></li>
+            <li><a href="dfir.html">DFIR</a></li>
             <li><a href="ethical1.html">Ethical 1</a></li>
             <li><a href="ethical2.html">Ethical 2</a></li>
             <li><a href="fyp.html">FYP</a></li>
+            <li><a href="loki.html">LOKI</a></li>
         </ul>
     </nav>
 </header>
@@ -276,22 +278,10 @@ footer {
 
 <!-- Footer -->
 <footer>
-    <p>&copy; 2025 George Abou Assaleh</p>
+    <p>&copy; 2026 George Abou Assaleh</p>
 </footer>
 
-<script src="../Editorial/assets/js/main.js"></script>
-<script>
-    // Scroll reveal animations — never remove 'show' once added
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("show");
-            }
-        });
-    }, { threshold: 0.15 });
-    sections.forEach(section => observer.observe(section));
-</script>
+<script src="portfolio.js"></script>
 
 </body>
 </html>
