@@ -4,6 +4,18 @@ document.querySelectorAll("nav").forEach(nav => {
     nav.setAttribute("aria-label", "Project navigation");
 });
 
+const footer = document.querySelector("footer");
+if (footer && !footer.querySelector(".site-footer-links")) {
+    const footerLinks = document.createElement("div");
+    footerLinks.className = "site-footer-links";
+    footerLinks.innerHTML = `
+        <a href="mailto:gja07@mail.aub.edu">Email</a>
+        <a href="https://www.linkedin.com/in/george-abou-assaleh-2087a4261/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/georgeAA03" target="_blank" rel="noopener noreferrer">GitHub</a>
+    `;
+    footer.appendChild(footerLinks);
+}
+
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 document.querySelectorAll("nav a").forEach(link => {
     const linkPage = link.getAttribute("href").split("/").pop();

@@ -15,6 +15,7 @@ html {
 }
 
 body {
+    font-family: 'Poppins', sans-serif;
     background: var(--portfolio-surface);
 }
 
@@ -27,9 +28,11 @@ header {
     background: rgba(8, 24, 39, .96);
     box-shadow: 0 8px 26px rgba(8, 24, 39, .16);
     backdrop-filter: blur(12px);
+    text-align: left;
 }
 
 header h1 {
+    margin: 0;
     color: #fff;
     font-size: clamp(1.45rem, 3vw, 1.85rem);
     letter-spacing: -.02em;
@@ -37,6 +40,7 @@ header h1 {
 
 nav ul {
     gap: .55rem;
+    justify-content: flex-start;
     margin-top: .85rem;
 }
 
@@ -231,6 +235,25 @@ footer {
 
 footer p {
     margin: 0;
+}
+
+.site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .9rem 1.25rem;
+    margin-top: .75rem;
+}
+
+.site-footer-links a {
+    color: #dceaf4;
+    font-size: .82em;
+    text-decoration: none;
+}
+
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible {
+    color: var(--portfolio-blue-light);
 }
 
 :focus-visible {

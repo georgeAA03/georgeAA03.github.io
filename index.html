@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cybersecurity portfolio of George Abou Assaleh — ethical hacking, DFIR, ELK security monitoring, and AI-assisted security research.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="George Abou Assaleh | Cybersecurity Portfolio">
+    <meta property="og:description" content="Cybersecurity graduate focused on security engineering, offensive security, DFIR, cloud security, and AI-assisted security monitoring.">
+    <meta property="og:image" content="https://georgeaa03.github.io/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>George Abou Assaleh | Cybersecurity Portfolio</title>
 
     <link rel="stylesheet" href="Editorial/assets/css/main.css">
@@ -72,7 +78,7 @@
             margin: 0 auto;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             gap: 1.5em;
         }
 
@@ -138,6 +144,7 @@
             grid-template-columns: 1.08fr .92fr;
             align-items: center;
             gap: 4.5em;
+            min-width: 0;
         }
 
         .eyebrow {
@@ -362,6 +369,79 @@
         .event strong {
             color: var(--green);
             font-size: .88em;
+        }
+
+        .profile-card {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 1.35em;
+            border: 1px solid rgba(131, 221, 247, .24);
+            border-radius: 18px;
+            background: rgba(5, 18, 29, .78);
+            box-shadow: 0 30px 70px rgba(0,0,0,.28);
+            backdrop-filter: blur(14px);
+        }
+
+        .profile-card-top {
+            display: flex;
+            align-items: center;
+            gap: 1.35em;
+        }
+
+        .profile-card img {
+            width: 160px;
+            height: 160px;
+            flex: 0 0 auto;
+            object-fit: cover;
+            border: 3px solid rgba(131, 221, 247, .68);
+            border-radius: 50%;
+            box-shadow: 0 0 28px rgba(57, 197, 239, .22);
+        }
+
+        .profile-card h2 {
+            margin: .15em 0 .35em;
+            color: #fff;
+            font-size: clamp(1.45rem, 3vw, 1.85rem);
+            letter-spacing: -.025em;
+        }
+
+        .profile-card-role {
+            display: inline-flex;
+            margin-bottom: .75em;
+            color: var(--cyan-bright);
+            font-size: .78em;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .profile-card p {
+            margin: .35em 0;
+            color: #bed0dd;
+            font-size: .9em;
+            line-height: 1.55;
+        }
+
+        .profile-card-facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: .65em;
+            margin-top: 1.15em;
+        }
+
+        .profile-card-fact {
+            padding: .72em .82em;
+            border: 1px solid rgba(131, 221, 247, .12);
+            border-radius: 10px;
+            color: #bdd0dd;
+            background: rgba(16, 41, 61, .72);
+            font-size: .78em;
+        }
+
+        .profile-card-fact i {
+            margin-right: .45em;
+            color: var(--cyan);
         }
 
         .section-wrap {
@@ -644,6 +724,16 @@
             font-size: .98em;
         }
 
+        .timeline-date {
+            display: block;
+            margin-bottom: .35em;
+            color: #087cad;
+            font-size: .72em;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
         .timeline-item p {
             margin: 0;
             color: var(--muted);
@@ -673,6 +763,10 @@
             margin-top: 1.25em;
         }
 
+        .resume-mobile-link {
+            display: none;
+        }
+
         .contact-actions .button {
             color: #fff !important;
             background: var(--navy);
@@ -696,6 +790,24 @@
 
         footer p {
             margin: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.25em;
+            margin-top: .75em;
+        }
+
+        .footer-links a {
+            color: #bed0dd;
+            font-size: .82em;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
+            color: var(--cyan-bright);
         }
 
         :focus-visible {
@@ -773,6 +885,20 @@
                 font-size: 2.55rem;
             }
 
+            .profile-card-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .profile-card img {
+                width: 112px;
+                height: 112px;
+            }
+
+            .profile-card-facts {
+                grid-template-columns: 1fr;
+            }
+
             .section-wrap {
                 padding: 4em 1.15em;
             }
@@ -796,7 +922,11 @@
             }
 
             .resume-preview {
-                height: 560px;
+                display: none;
+            }
+
+            .resume-mobile-link {
+                display: inline-flex;
             }
 
             .back-to-top {
@@ -836,11 +966,10 @@
         <div class="hero-content" id="top">
             <div>
                 <span class="eyebrow"><i class="status-dot"></i> Cybersecurity Portfolio</span>
-                <h1>Security engineer focused on <span>real-world defense.</span></h1>
+                <h1>Cybersecurity graduate focused on <span>security engineering.</span></h1>
                 <p class="hero-subtitle">
-                    Cybersecurity student with hands-on experience in offensive security, digital forensics,
-                    SIEM engineering, and AI-assisted security automation. My portfolio showcases practical
-                    investigations, reproducible evidence, and clear technical reporting.
+                    Hands-on experience in offensive security, digital forensics, cloud security, SIEM engineering,
+                    and AI-assisted security automation, backed by practical investigations and clear technical reporting.
                 </p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="#projects"><i class="fas fa-folder-open"></i> Explore Projects</a>
@@ -848,45 +977,23 @@
                 </div>
             </div>
 
-            <div class="hero-dashboard" aria-label="Cybersecurity dashboard preview">
-                <div class="dashboard-top">
-                    <div class="profile-identity">
-                        <img src="Editorial/images/profile.jpeg" alt="George Abou Assaleh">
-                        <div>
-                            <strong>George Abou Assaleh</strong>
-                            <span>LIVE SECURITY OVERVIEW</span>
-                        </div>
-                    </div>
-                    <span class="window-dots"><i></i><i></i><i></i></span>
-                </div>
-                <div class="dashboard-grid">
-                    <div class="dashboard-card">
-                        <span class="dashboard-label">Detection pipeline</span>
-                        <strong class="dashboard-value green">OPERATIONAL</strong>
-                    </div>
-                    <div class="dashboard-card">
-                        <span class="dashboard-label">Security projects</span>
-                        <strong class="dashboard-value">05</strong>
-                    </div>
-                    <div class="dashboard-card full">
-                        <span class="dashboard-label">Telemetry activity</span>
-                        <div class="signal" aria-hidden="true">
-                            <i style="height:35%"></i><i style="height:55%"></i><i style="height:42%"></i>
-                            <i style="height:72%"></i><i style="height:48%"></i><i style="height:88%"></i>
-                            <i style="height:62%"></i><i style="height:96%"></i><i style="height:70%"></i>
-                            <i style="height:82%"></i><i style="height:54%"></i><i style="height:74%"></i>
-                        </div>
-                    </div>
-                    <div class="dashboard-card full">
-                        <span class="dashboard-label">Recent security activity</span>
-                        <div class="event-list">
-                            <div class="event"><span>Suricata alert enrichment</span><strong>INDEXED</strong></div>
-                            <div class="event"><span>DFIR evidence timeline</span><strong>RECONSTRUCTED</strong></div>
-                            <div class="event"><span>LOKI orchestration</span><strong>VALIDATED</strong></div>
-                        </div>
+            <aside class="profile-card" aria-label="Profile summary">
+                <div class="profile-card-top">
+                    <img src="Editorial/images/profile.jpeg" alt="George Abou Assaleh">
+                    <div>
+                        <span class="profile-card-role">Cybersecurity graduate</span>
+                        <h2>George Abou Assaleh</h2>
+                        <p><i class="fas fa-location-dot"></i> Beirut, Lebanon</p>
+                        <p><i class="fas fa-graduation-cap"></i> Cybersecurity graduate — 2026</p>
                     </div>
                 </div>
-            </div>
+                <div class="profile-card-facts">
+                    <div class="profile-card-fact"><i class="fas fa-shield-halved"></i>Security engineering</div>
+                    <div class="profile-card-fact"><i class="fas fa-cloud"></i>Cloud & Kubernetes</div>
+                    <div class="profile-card-fact"><i class="fas fa-magnifying-glass"></i>DFIR & threat hunting</div>
+                    <div class="profile-card-fact"><i class="fas fa-code"></i>Secure development</div>
+                </div>
+            </aside>
         </div>
     </header>
 
@@ -924,13 +1031,13 @@
             <div class="section-wrap">
                 <div class="section-heading">
                     <h2 id="metrics-heading">Evidence behind the work</h2>
-                    <p>Selected measurable outcomes from the projects presented in this portfolio.</p>
+                    <p>Selected outcomes from projects and hands-on work.</p>
                 </div>
                 <div class="metrics">
-                    <article class="metric"><strong data-count="1106">1,106</strong><span>Suricata alert documents indexed in the FYP lab</span></article>
-                    <article class="metric"><strong data-count="20">20</strong><span>Reconnaissance adapters implemented in LOKI</span></article>
-                    <article class="metric"><strong data-count="5">5</strong><span>Attack simulations performed in the ELK monitoring project</span></article>
-                    <article class="metric"><strong data-count="136">136</strong><span>First-party Python files syntax-validated in the LOKI report</span></article>
+                    <article class="metric"><strong>1,106</strong><span>Suricata alert documents indexed in the FYP lab</span></article>
+                    <article class="metric"><strong>6</strong><span>Windows systems investigated in the multi-host DFIR case</span></article>
+                    <article class="metric"><strong>20</strong><span>Reconnaissance adapters implemented in LOKI</span></article>
+                    <article class="metric"><strong>~1 year</strong><span>Practical cybersecurity experience across client assessments and SOC rotations</span></article>
                 </div>
             </div>
         </section>
@@ -1001,11 +1108,11 @@
                 <p>A progression from offensive security fundamentals to incident response, detection engineering, and AI-assisted research.</p>
             </div>
             <div class="timeline">
-                <article class="timeline-item"><i class="timeline-dot"></i><h3>Ethical Hacking I</h3><p>Linux enumeration, exploitation, and privilege escalation.</p></article>
-                <article class="timeline-item"><i class="timeline-dot"></i><h3>Ethical Hacking II</h3><p>Advanced Linux and Active Directory attack paths.</p></article>
-                <article class="timeline-item"><i class="timeline-dot"></i><h3>DFIR Investigation</h3><p>Multi-host evidence reconstruction and incident reporting.</p></article>
-                <article class="timeline-item"><i class="timeline-dot"></i><h3>Final Year Project</h3><p>ELK, Suricata, AI triage, and endpoint machine learning.</p></article>
-                <article class="timeline-item"><i class="timeline-dot"></i><h3>LOKI Research</h3><p>Python orchestration for authorized social-engineering research.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><span class="timeline-date">2024</span><h3>Ethical Hacking I</h3><p>Linux enumeration, exploitation, and privilege escalation.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><span class="timeline-date">2025</span><h3>Ethical Hacking II</h3><p>Advanced Linux and Active Directory attack paths.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><span class="timeline-date">2025</span><h3>DFIR Investigation</h3><p>Multi-host evidence reconstruction and incident reporting.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><span class="timeline-date">2025–2026</span><h3>Final Year Project</h3><p>ELK, Suricata, AI triage, and endpoint machine learning.</p></article>
+                <article class="timeline-item"><i class="timeline-dot"></i><span class="timeline-date">2026–2027</span><h3>LOKI Research</h3><p>Python orchestration for authorized social-engineering research.</p></article>
             </div>
         </section>
 
@@ -1013,11 +1120,12 @@
             <div class="resume-copy">
                 <h2 id="resume-heading">Resume & contact</h2>
                 <p>
-                    View the latest resume directly on this page or download a copy. I am open to cybersecurity
-                    internships, graduate opportunities, and security engineering roles.
+                    View the latest resume directly on this page or download a copy for a complete overview of
+                    education, experience, projects, and technical skills.
                 </p>
                 <div class="contact-actions" id="contact">
                     <a class="button" href="portfolio/George_AbouAssaleh.pdf" download><i class="fas fa-download"></i> Download PDF</a>
+                    <a class="button resume-mobile-link" href="portfolio/George_AbouAssaleh.pdf" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Open Resume PDF</a>
                     <a class="button" href="mailto:gja07@mail.aub.edu"><i class="fas fa-envelope"></i> Email</a>
                     <a class="button" href="https://www.linkedin.com/in/george-abou-assaleh-2087a4261/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
                     <a class="button" href="https://github.com/georgeAA03" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
@@ -1029,6 +1137,11 @@
 
     <footer>
         <p>&copy; 2026 George Abou Assaleh — Cybersecurity Portfolio</p>
+        <div class="footer-links">
+            <a href="mailto:gja07@mail.aub.edu">Email</a>
+            <a href="https://www.linkedin.com/in/george-abou-assaleh-2087a4261/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/georgeAA03" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
     </footer>
 
     <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
